@@ -10,7 +10,7 @@ def main():
             c[int(line)] += 1
 
     ids = [x[0] for x in c.most_common()]
-    print('Part 1', prod(ids[0:3]))
-    print('Part 2', prod(ids[-3:]))
+    print('Part 1:', prod(ids[0:3]))
+    print('Part 2:', prod(ids[-3:]))
 
 main()
