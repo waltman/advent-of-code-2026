@@ -6,10 +6,16 @@
 #include <map>
 #include <vector>
 #include <algorithm>
+#include <numeric>
 
 using namespace std;
 
 int main(int argc, char *argv[]) {
+    if (argc < 2) {
+        cout << "Usage: dusty_shed <input_file>" << endl;
+        exit(0);
+    }
+
     const string fname = argv[1];
     map<int, int> counts;
 
@@ -29,10 +35,6 @@ int main(int argc, char *argv[]) {
         return a.second > b.second;
     });
 
-    const int part1 = vec[0].first * vec[1].first * vec[2].first;
-    cout << "Part 1: " << part1 << endl;
-
-    const auto idx = vec.size() - 3;
-    const int part2 = vec[idx].first * vec[idx+1].first * vec[idx+2].first;
-    cout << "Part 2: " << part2 << endl;
+    cout << "Part 1: " << accumulate(vec.begin(), vec.begin()+3, 1, [](const auto acc, const auto& p) {return acc * p.first;}) << endl;
+    cout << "Part 2: " << accumulate(vec.end()-3, vec.end(), 1, [](const auto acc, const auto& p) {return acc * p.first;}) << endl;
 }
