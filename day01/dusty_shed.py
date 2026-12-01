@@ -8,7 +8,7 @@ def main():
         c = Counter([int(line) for line in f])
 
     ids = [x[0] for x in c.most_common()]
-    print('Part 1:', prod(ids[0:3]))
+    print('Part 1:', prod(ids[:3]))
     print('Part 2:', prod(ids[-3:]))
 
 main()
