@@ -20,12 +20,8 @@ int main(int argc, char *argv[]) {
     }
 
     string line;
-    while (!infile.eof()) {
-        getline(infile, line);
-        if (line.size() < 2)
-            continue;
+    while (getline(infile, line))
         counts[stoi(line)]++;
-    }
 
     // copy the map to a vector of pairs so we can sort it
     vector<pair<int, int>> vec(counts.begin(), counts.end());
