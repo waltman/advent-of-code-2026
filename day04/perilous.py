@@ -57,7 +57,7 @@ def code_len2(regex):
         if ok:
             return plen
 
-    return 0
+    return len(regex)
             
 
 def main():
@@ -68,8 +68,7 @@ def main():
         for line in f:
             regex = line.rstrip().replace('?','.')
             regex2 += regex
-            part1 += code_len(regex)
-#            part1 += code_len2(regex)
+            part1 += code_len2(regex)
 
     print('Part 1:', part1)
     print('Part 2:', code_len2(regex2))
