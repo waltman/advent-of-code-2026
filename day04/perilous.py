@@ -12,30 +12,23 @@ def code_len(regex):
     else:
         queue.append(regex[0])
 
-    done = False
     while queue:
         code = queue.popleft()
- #       print(len(code), len(queue), code)
         output = code
         while len(output) < len(regex):
             output += code
         if re.prefixmatch(regex, output):
             print(regex, code, len(code))
-            return len(code)
+            break
         else:
             i = len(code)
             if regex[i] == '.':
                 for c in colors:
-                    ok = True
-                    print('testing', regex, c)
-                    for j in range(i, len(regex), i+1):
-                        if regex[j] not in [c, '.']:
-                            ok = False
-                            break
-                    if ok:
-                        queue.append(code + c)
+                    queue.append(code + c)
             else:
                 queue.append(code + regex[i])
+
+    return len(code)
 
 def main():
     part1 = 0
