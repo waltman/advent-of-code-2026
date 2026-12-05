@@ -64,7 +64,7 @@ def main():
                 else:
                     microwave.add_append(int(cmd[0]))
 
-    numbers = set()
+    numbers = set([0])
     for prod in product(range(len(microwave.buttons)), repeat=3):
         microwave.display = 0
         for i in prod:
