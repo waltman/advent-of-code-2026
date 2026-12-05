@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- lexical-binding: t; -*-
 import sys
-from collections import deque
 
 class Fancy:
     def __init__(self):
@@ -71,15 +70,15 @@ def main():
                     microwave.add_append(int(cmd[0]))
 
     numbers = set()
-    queue = deque([0])
-    while queue:
-        val = queue.popleft()
+    stack = [0]
+    while stack:
+        val = stack.pop()
         numbers.add(val)
         for i in range(len(microwave.buttons)):
             microwave.display = val
             microwave.buttons[i]()
             if microwave.display not in numbers:
-                queue.append(microwave.display)
+                stack.append(microwave.display)
 
     print('Part 2:', sum(numbers))
 
