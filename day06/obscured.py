@@ -10,14 +10,6 @@ def main():
             for dest in dests.split(','):
                 G.add_edge(source, int(dest))
 
-    sp = dict(nx.all_pairs_shortest_path(G))
-    best = 1e300
-    for node in G.nodes:
-        longest = max([len(path) for path in sp[node].values()])
-        if longest < best:
-            best = longest
-            best_node = node
-
-    print('Part 1:', best_node)
+    print('Part 1:', nx.centroid(G)[0])
 
 main()
