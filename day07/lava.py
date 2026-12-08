@@ -17,8 +17,6 @@ def main():
                 delta = tuple((int(x) for x in toks[2].split(',')))
                 unknowns.add(('dist', toks[0], delta, toks[4]))
 
-#    print('p', position)
-#    print('u', unknowns)
     while 'SHOVEL' not in position:
         to_remove = set()
         for params in unknowns:
@@ -26,12 +24,49 @@ def main():
                 if params[-1] in position:
                     position[params[1]] = position[params[-1]] + np.array(params[2])
                     to_remove.add(params)
+                elif params[1] in position:
+                    position[params[-1]] = position[params[1]] - np.array(params[2])
+                    to_remove.add(params)
             else:
                 if params[2] in position and params[3] in position:
                     position[params[1]] = (position[params[2]] + position[params[3]]) // 2
                     to_remove.add(params)
+                elif params[1] in position:
+                    if params[2] in position:
+                        position[params[3]] = 2 * position[params[1]] - position[params[2]]
+                        to_remove.add(params)
+                    elif params[3] in position:
+                        position[params[2]] = 2 * position[params[1]] - position[params[3]]
+                        to_remove.add(params)
         unknowns -= to_remove
 
     print('Part 1:', position['SHOVEL'])
+    for params in unknowns:
+        if params[0] == 'between':
+            known = []
+            if params[1] in position:
+                known.append(1)
+            else:
+                known.append(0)
+            if params[2] in position:
+                known.append(1)
+            else:
+                known.append(0)
+            if params[3] in position:
+                known.append(1)
+            else:
+                known.append(0)
+            print(known)
+        else:
+            known = []
+            if params[1] in position:
+                known.append(1)
+            else:
+                known.append(0)
+            if params[-1] in position:
+                known.append(1)
+            else:
+                known.append(0)
+            print(known)
 
 main()
