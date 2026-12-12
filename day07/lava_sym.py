@@ -1,28 +1,56 @@
 #!/usr/bin/env python
+# This code writes a python script that uses sympy to solve the problem.
+
 import sys
+from sympy import symbols, Eq, solve
 
-symbols = set()
-cmds = []
+print('from sympy import symbols, Eq, solve')
+
+syms = set()
+equations = []
 with open(sys.argv[1]) as f:
-    for line in f:
-        toks = line.rstrip().split(' ')
-        if toks[2] == 'at':
-            symbols.add(toks[0])
-            r,c = toks[-1].split(',')
-            cmds.append(f'{toks[0]} = [{r} {c}];')
-        elif toks[2] == 'between':
-            symbols.add(toks[0])
-            symbols.add(toks[3])
-            symbols.add(toks[5])
-            cmds.append(f'{toks[0]} = ({toks[3]} + {toks[5]}) ./ 2;')
-        else:
-            symbols.add(toks[0])
-            symbols.add(toks[4])
-            r,c = toks[2].split(',')
-            cmds.append(f'{toks[0]} = [{r} {c}] + {toks[4]};')
+    lines = [line.rstrip() for line in f]
+    
+for line in lines:
+    toks = line.split(' ')
+    if toks[2] == 'at':
+        syms.add(toks[0] + '_x')
+        syms.add(toks[0] + '_y')
+    elif toks[2] == 'between':
+        syms.add(toks[0] + '_x')
+        syms.add(toks[0] + '_y')
+        syms.add(toks[3] + '_x')
+        syms.add(toks[3] + '_y')
+        syms.add(toks[5] + '_x')
+        syms.add(toks[5] + '_y')
+    else:
+        syms.add(toks[0] + '_x')
+        syms.add(toks[0] + '_y')
+        syms.add(toks[4] + '_x')
+        syms.add(toks[4] + '_y')
 
-sym_space = ' '.join(list(symbols))
-print(f'syms {sym_space}')
-for cmd in cmds:
-    print(cmd)
-print('SHOVEL')
+sym_comma = ','.join(sorted(list(syms)))
+sym_space = ' '.join(sorted(list(syms)))
+print(f'{sym_comma} = symbols("{sym_space}")')
+print(f'syms = [{sym_comma}]')
+
+print('eqns = []')
+for line in lines:
+    toks = line.split(' ')
+    if toks[2] == 'at':
+        x,y = toks[-1].split(',')
+        print(f'eqns.append(Eq({toks[0]}_x, {x}))')
+        print(f'eqns.append(Eq({toks[0]}_y, {y}))')
+    elif toks[2] == 'between':
+        print(f'eqns.append(Eq(2 * {toks[0]}_x - {toks[3]}_x, {toks[5]}_x))')
+        print(f'eqns.append(Eq(2 * {toks[0]}_y - {toks[3]}_y, {toks[5]}_y))')
+    else:
+        x,y = toks[2].split(',')
+        print(f'eqns.append(Eq({toks[0]}_x, {toks[4]}_x + {x}))')
+        print(f'eqns.append(Eq({toks[0]}_y, {toks[4]}_y + {y}))')
+
+print(f'result = solve(eqns, syms, dict=True)')
+
+print('print("Part 1:", result[0][SHOVEL_x], result[0][SHOVEL_y])')
+print('print("Part 2:", result[0][X_x], result[0][X_y])')
+
