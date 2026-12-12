@@ -1,0 +1,23 @@
+from sympy import symbols, Eq, solve
+A_x,A_y,B_x,B_y,C_x,C_y,D_x,D_y,E_x,E_y,F_x,F_y,G_x,G_y,H_x,H_y,SHOVEL_x,SHOVEL_y = symbols("A_x A_y B_x B_y C_x C_y D_x D_y E_x E_y F_x F_y G_x G_y H_x H_y SHOVEL_x SHOVEL_y")
+syms = [A_x,A_y,B_x,B_y,C_x,C_y,D_x,D_y,E_x,E_y,F_x,F_y,G_x,G_y,H_x,H_y,SHOVEL_x,SHOVEL_y]
+eqns = []
+eqns.append(Eq(A_x, 10606))
+eqns.append(Eq(A_y, 13707))
+eqns.append(Eq(B_x, A_x + +17))
+eqns.append(Eq(B_y, A_y + -161))
+eqns.append(Eq(C_x, D_x + -91))
+eqns.append(Eq(C_y, D_y + +60))
+eqns.append(Eq(E_x, 10379))
+eqns.append(Eq(E_y, 13888))
+eqns.append(Eq(G_x, H_x + +0))
+eqns.append(Eq(G_y, H_y + -0))
+eqns.append(Eq(2 * SHOVEL_x - F_x, C_x))
+eqns.append(Eq(2 * SHOVEL_y - F_y, C_y))
+eqns.append(Eq(F_x, 9960))
+eqns.append(Eq(F_y, 13817))
+eqns.append(Eq(2 * D_x - E_x, B_x))
+eqns.append(Eq(2 * D_y - E_y, B_y))
+result = solve(eqns, syms, dict=True)
+print("Part 1:", result[0][SHOVEL_x], result[0][SHOVEL_y])
+# print("Part 2:", result[0][X_x], result[0][X_y])
