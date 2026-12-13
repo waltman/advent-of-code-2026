@@ -1,6 +1,17 @@
 #!/usr/bin/env python
 import sys
 from math import sqrt
+from bisect import bisect_left
+
+def get_round(arr, target):
+    idx = bisect_left(arr, target)
+    if idx < len(arr):
+        if arr[idx] == target:
+            return idx
+        else:
+            return idx-1
+    return -1
+
 
 def tri(n):
     return (n * n + n) // 2
@@ -43,15 +54,15 @@ def main():
             else:
                 length = int(toks[2])
 
-    i = 0
-    #length = 200
+    # i = 0
+    # #length = 200
     save_seed = seed
-    while len(seed) < start + length:
-        seed += seed[i:2*i+1][::-1]
-        i += 1
+    # while len(seed) < start + length:
+    #     seed += seed[i:2*i+1][::-1]
+    #     i += 1
 
-    print('Part 1:', seed[start-1:start-1+length])
-    print(seed)
+    # print('Part 1:', seed[start-1:start-1+length])
+    # print(seed)
     # for i in range(1, 12):
     #     print('tri', i, tri(i))
     # for i in range(1,70):
@@ -88,11 +99,61 @@ def main():
 #     #     print(save_seed[j])
 #     #     part2 += save_seed[j]
 
-    print(char_at(save_seed, 10))
-    for i in range(59, 59+9):
-        print(char_at(save_seed, i))
+    # print(char_at(save_seed, 10))
+    # for i in range(59, 59+9):
+    #     print(char_at(save_seed, i))
 # #     print('Part2:', part2)
-    for round in range(12):
-        print(round, len2 + tri(round-1), len2 + tri(round)-1, round-1, round*2-2)
+#    for round in range(12):
+    round = 0
+    starts = []
+    while True:
+        starts.append(len2 + tri(round-1))
+#        print(round, len2 + tri(round-1), len2 + tri(round)-1, round-1, round*2-2)
+        if len2 + tri(round)-1 > start + 100000000000000 + len2:
+            break
+        else:
+            round += 1
+    starts.append(len2 + tri(round))
 
+    part1 = ''
+    for i in range(start-1, start-1+length):
+        j = i
+        while j >= len2:
+            round = get_round(starts, j)
+            print(f'{j=}, {round=}')
+            if round == 0:
+                j = 0
+                break
+            cur_start = len2 + tri(round-1)
+            cur_end = len2 + tri(round)-1
+            prev_start = round-1
+            prev_end = round * 2 - 2
+            delta = cur_end - j
+            j = prev_start + delta
+            print(f'{j=}, {cur_start=}, {cur_end=}, {prev_start=}, {prev_end=}, {delta=}')
+        print(save_seed[j])
+        part1 += save_seed[j]
+    print('Part 1:', part1)
+    
+    part2 = ''
+    start += 100000000000000
+    for i in range(start-1, start-1+length):
+        j = i
+        while j >= len2:
+            round = get_round(starts, j)
+            print(f'{j=}, {round=}')
+            if round == 0:
+                j = 0
+                break
+            cur_start = len2 + tri(round-1)
+            cur_end = len2 + tri(round)-1
+            prev_start = round-1
+            prev_end = round * 2 - 2
+            delta = cur_end - j
+            j = prev_start + delta
+            print(f'{j=}, {cur_start=}, {cur_end=}, {prev_start=}, {prev_end=}, {delta=}')
+        print(save_seed[j])
+        part2 += save_seed[j]
+    print('Part 2:', part2)
+    
 main()
