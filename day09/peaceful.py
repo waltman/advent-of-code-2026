@@ -2,6 +2,7 @@
 import sys
 import numpy as np
 from itertools import product
+import networkx as nx
 
 dirs = {"left":  np.array([0, -1]),
         "right": np.array([0,  1]),
@@ -55,12 +56,9 @@ def main():
     while not done:
         done = True
         for r, c in product(range(nrows), range(ncols)):
-#            print('testing', r, c)
             if grid[r,c] == '.':
                 neighs = tuple(label for label in neighbors(grid, r, c))
-#                print(neighs)
                 if len(neighs) == 2:
-#                    print('updating1', r, c, neighs, trace[neighs])
                     grid[r,c] = trace[neighs]
                     done = False
                 else:
@@ -71,7 +69,6 @@ def main():
                             pos0 = np.array([r,c]) + dirs[k[0]]
                             pos1 = np.array([r,c]) + dirs[k[1]]
                             if grid[pos0[0],pos0[1]] != '.' and grid[pos1[0],pos1[1]] != '.':
-#                                print('updating2', r, c, neighs, v)
                                 grid[r,c] = v
                                 done = False
                                 break
@@ -79,4 +76,41 @@ def main():
 #    print(grid)
     print('Part 1:', sum([print_time(grid, r, c) for r, c in product(range(nrows), range(ncols))]))
 
+    # make a graph of the grid as it is after part 1
+    G = nx.Graph()
+    for r, c in product(range(nrows), range(ncols)):
+        if grid[r,c] != '#':
+            G.add_node((r,c))
+            if grid[r,c] == '|':
+                G.add_edge((r,c),(r-1,c))
+                G.add_edge((r,c),(r+1,c))
+            elif grid[r,c] == '-':
+                G.add_edge((r,c),(r,c-1))
+                G.add_edge((r,c),(r,c-1))
+            elif grid[r,c] == 'F':
+                G.add_edge((r,c),(r,c+1))
+                G.add_edge((r+1,c),(r,c))
+            elif grid[r,c] == '7':
+                G.add_edge((r,c),(r,c-1))
+                G.add_edge((r+1,c),(r,c))
+            elif grid[r,c] == 'L':
+                G.add_edge((r,c),(r,c+1))
+                G.add_edge((r-1,c),(r,c))
+            elif grid[r,c] == 'J':
+                G.add_edge((r,c),(r,c-1))
+                G.add_edge((r-1,c),(r,c))
+
+    print(G)
+    for cc in nx.connected_components(G):
+        print(cc)
+
+    for node in G.nodes:
+        if len(list(G.neighbors(node))) < 2:
+            print(node, list(G.neighbors(node)))
+
+    print('simple cycles')
+    G.add_edge((1,1),(1,2))
+    for sc in nx.simple_cycles(G):
+        print(sc)
+    
 main()
