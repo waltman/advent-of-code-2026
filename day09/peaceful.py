@@ -47,6 +47,12 @@ def print_time(grid, row, col):
     else:
         return msec[grid[row,col]] * (1 + row + col * 1000)
 
+def adjacent(row, col):
+    yield((row-1, col))
+    yield((row+1, col))
+    yield((row, col-1))
+    yield((row, col+1))
+
 def main():
     with open(sys.argv[1]) as f:
         grid = np.array([[c for c in line.rstrip()] for line in f])
@@ -101,16 +107,27 @@ def main():
                 G.add_edge((r-1,c),(r,c))
 
     print(G)
+    print('connected components')
     for cc in nx.connected_components(G):
         print(cc)
 
+    print('open nodes')
     for node in G.nodes:
         if len(list(G.neighbors(node))) < 2:
             print(node, list(G.neighbors(node)))
 
     print('simple cycles')
-    G.add_edge((1,1),(1,2))
     for sc in nx.simple_cycles(G):
         print(sc)
+
+    stack = []
+    for node in G.nodes:
+        neighs = list(G.neighbors(node))
+        if len(neighs) == 1:
+            for position in adjacent(*neighs[0]):
+                if position in G:
+                    print(position)
+            break
+            
     
 main()
